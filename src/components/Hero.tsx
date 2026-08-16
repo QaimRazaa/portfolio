@@ -5,6 +5,7 @@ import portrait from "@/assets/qaim-portrait.png";
 import { marqueeItems, profile, rotatingPhrases, stats } from "@/data/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTypewriter } from "@/hooks/use-typewriter";
+import { MagnifyText } from "./SectionHeading";
 import { SkillMark } from "./skills/SkillMark";
 import { FloatingWords } from "./FloatingWords";
 
@@ -93,13 +94,12 @@ export function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.07 }}
-            transition={{ delay: 0.1, scale: { delay: 0, duration: 0.14, ease: "easeOut" } }}
-            className="mt-5 origin-center text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
+            transition={{ delay: 0.1 }}
+            className="mt-5 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
           >
-            Syed Qaim
+            <MagnifyText>Syed Qaim</MagnifyText>
             <br />
-            <span className="text-gradient">Raza</span>
+            <MagnifyText className="text-gradient">Raza</MagnifyText>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }}

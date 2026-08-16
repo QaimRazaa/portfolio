@@ -7,7 +7,7 @@ import waterMockup from "@/assets/home-water.png";
 import cryptoMockup from "@/assets/crypto-tracker.png";
 import umrahMockup from "@/assets/umrah.png";
 import { projects } from "@/data/site";
-import { FadeIn } from "./SectionHeading";
+import { FadeIn, ZoomWords } from "./SectionHeading";
 
 const projectImages = {
   sehat: sehatMockup,
@@ -24,7 +24,9 @@ export function Projects() {
     <section id="projects" className="relative py-8 sm:py-10">
       <div className="mx-auto max-w-7xl px-2 sm:px-3">
         <FadeIn className="text-center">
-          <h2 className="font-display text-4xl font-bold tracking-tight text-gradient sm:text-5xl">Projects</h2>
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            <ZoomWords className="text-gradient">Projects</ZoomWords>
+          </h2>
           <p className="mt-3 text-base text-foreground/80">Stuff I loved shipping</p>
         </FadeIn>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -51,7 +53,9 @@ export function Projects() {
                     ) : null}
                   </div>
                   <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-2">
-                    <h3 className="font-display text-lg font-semibold tracking-tight">{project.title}</h3>
+                    <h3 className="font-display text-lg font-semibold tracking-tight">
+                      <ZoomWords>{project.title}</ZoomWords>
+                    </h3>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
                     <ul className="mt-2 space-y-1">
                       {project.points.map((point) => (

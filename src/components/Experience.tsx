@@ -3,7 +3,7 @@ import { Briefcase } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { experience } from "@/data/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { FadeIn, SectionHeading } from "./SectionHeading";
+import { FadeIn, SectionHeading, ZoomWords } from "./SectionHeading";
 
 function TimelineFill({
   className,
@@ -42,7 +42,9 @@ function JobMeta({
   return (
     <div className={align === "right" ? "md:text-right" : ""}>
       <p className="text-sm text-muted-foreground">{job.period}</p>
-      <h3 className="mt-1 font-display text-xl font-semibold tracking-tight sm:text-2xl">{job.role}</h3>
+      <h3 className="mt-1 font-display text-xl font-semibold tracking-tight sm:text-2xl">
+        <ZoomWords>{job.role}</ZoomWords>
+      </h3>
       <p className="mt-1 text-sm font-medium text-accent">{job.company}</p>
       <p className="mt-0.5 text-xs text-muted-foreground">{job.mode}</p>
     </div>

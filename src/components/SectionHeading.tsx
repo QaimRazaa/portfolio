@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function FadeIn({
   children,
@@ -43,6 +44,62 @@ export function FadeIn({
   );
 }
 
+function shouldSkipDock() {
+  if (typeof window === "undefined") return true;
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.matchMedia("(hover: none)").matches
+  );
+}
+
+function magnifyAt(container: HTMLElement, cursorX: number | null) {
+  const chars = container.querySelectorAll<HTMLElement>("[data-dock-char]");
+  const size = Number.parseFloat(getComputedStyle(container).fontSize) || 24;
+  const radius = size * 0.85;
+
+  chars.forEach((el) => {
+    if (cursorX == null) {
+      el.style.transform = "scale(1)";
+      el.style.zIndex = "1";
+      return;
+    }
+    const box = el.getBoundingClientRect();
+    const dist = Math.abs(cursorX - (box.left + box.width / 2));
+    const t = Math.max(0, 1 - dist / radius);
+    const eased = t * t * (3 - 2 * t);
+    el.style.transform = `scale(${1 + 0.42 * eased})`;
+    el.style.zIndex = eased > 0.08 ? String(Math.round(2 + eased * 8)) : "1";
+  });
+}
+
+function dockMove(event: MouseEvent<HTMLElement>) {
+  if (shouldSkipDock()) return;
+  magnifyAt(event.currentTarget, event.clientX);
+}
+
+function dockLeave(event: MouseEvent<HTMLElement>) {
+  magnifyAt(event.currentTarget, null);
+}
+
+function DockChars({ text, className }: { text: string; className?: string }) {
+  return (
+    <>
+      {Array.from(text).map((ch, i) =>
+        ch === " " ? (
+          <span key={i} className="dock-space">
+            {" "}
+          </span>
+        ) : (
+          <span key={i} data-dock-char className={`dock-char ${className ?? ""}`}>
+            {ch}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 export function SplitLine({
   children,
   className,
@@ -54,6 +111,7 @@ export function SplitLine({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const node = ref.current;
@@ -74,15 +132,44 @@ export function SplitLine({
   }, []);
 
   return (
-    <span ref={ref} className={`split-line ${visible ? "is-in" : ""} ${className ?? ""}`}>
+    <span
+      ref={ref}
+      className={`split-line ${visible ? "is-in" : ""} ${className ?? ""}`}
+      onMouseMove={visible && !reduced ? dockMove : undefined}
+      onMouseLeave={visible && !reduced ? dockLeave : undefined}
+    >
       {children.split(" ").map((word, i) => (
         <span key={`${word}-${i}`} className="split-word">
-          <span style={{ transitionDelay: `${delay + i * 0.05}s` }}>{word}</span>
+          <span style={{ transitionDelay: `${delay + i * 0.05}s` }}>
+            <DockChars text={word} />
+          </span>
         </span>
       ))}
     </span>
   );
 }
+
+export function MagnifyText({
+  children,
+  className,
+}: {
+  children: string;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+
+  return (
+    <span
+      className="magnify-text"
+      onMouseMove={reduced ? undefined : dockMove}
+      onMouseLeave={reduced ? undefined : dockLeave}
+    >
+      <DockChars text={children} className={className} />
+    </span>
+  );
+}
+
+export const ZoomWords = MagnifyText;
 
 export function SectionHeading({
   eyebrow,

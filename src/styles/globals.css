@@ -256,6 +256,33 @@ h4 {
   vertical-align: bottom;
 }
 
+.split-line.is-in .split-word {
+  overflow: visible;
+}
+
+.magnify-text {
+  display: inline;
+}
+
+.dock-char {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 88%;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dock-space {
+  white-space: pre;
+}
+
+.split-line.text-stroke .dock-char {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  paint-order: stroke fill;
+}
+
 .split-word > span {
   display: inline-block;
   transform: translate3d(0, 110%, 0);
@@ -387,21 +414,6 @@ h4 {
   transform: scale(1.16);
 }
 
-@media (hover: hover) {
-  main h1,
-  main h2,
-  main h3 {
-    transition: transform 0.14s ease-out;
-    transform-origin: center;
-  }
-
-  main h1:hover,
-  main h2:hover,
-  main h3:hover {
-    transform: scale(1.07);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .orb,
   .aurora,
@@ -434,9 +446,8 @@ h4 {
     transform: scale(1.1);
   }
 
-  main h1:hover,
-  main h2:hover,
-  main h3:hover {
-    transform: none;
+  .dock-char {
+    transform: none !important;
+    transition: none;
   }
 }

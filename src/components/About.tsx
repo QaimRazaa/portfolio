@@ -1,5 +1,5 @@
 import { aboutCards, education, profile } from "@/data/site";
-import { FadeIn, SplitLine } from "./SectionHeading";
+import { FadeIn, SplitLine, ZoomWords } from "./SectionHeading";
 
 const dartLines = [
   ["01", "class AboutMe {"],
@@ -63,7 +63,9 @@ export function About() {
                 </p>
               </div>
               <div className="px-4 py-4">
-                <h3 className="font-display text-lg font-semibold">{education.degree}</h3>
+                <h3 className="font-display text-lg font-semibold">
+                  <ZoomWords>{education.degree}</ZoomWords>
+                </h3>
                 <p className="mt-1 text-sm text-muted-foreground">{education.school}</p>
                 <p className="mt-3 font-mono-ui text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                   {education.period}
