@@ -1,0 +1,3 @@
+# Placeholder for Lovable/Supabase backend.
+# Contact form works without this (opens your email app).
+# To use the original database, copy keys from Lovable into a .env file.

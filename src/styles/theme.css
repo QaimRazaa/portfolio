@@ -1,0 +1,56 @@
+:root,
+html.light {
+  --radius: 0.75rem;
+  --background: #f4f5f2;
+  --foreground: #161616;
+  --card: #ffffff;
+  --card-foreground: #161616;
+  --primary: #16a34a;
+  --primary-foreground: #111111;
+  --primary-glow: #4ade80;
+  --secondary: #e7e9e3;
+  --secondary-foreground: #161616;
+  --muted: #dfe2db;
+  --muted-foreground: #5c5c5c;
+  --accent: #15803d;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(55% 0.19 27);
+  --border: rgb(22 22 22 / 0.1);
+  --input: rgb(22 22 22 / 0.12);
+  --ring: #16a34a;
+  --gradient-primary: linear-gradient(135deg, #22c55e, #86efac);
+  --shadow-card: 0 18px 40px -28px rgb(0 0 0 / 0.25);
+  --shadow-glow: 0 10px 30px -14px rgb(22 163 74 / 0.35);
+  --transition-smooth: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-circle: #e4e6e0;
+  --hero-backdrop: rgb(22 22 22 / 0.08);
+  --float-opacity: 0.28;
+  --skill-icon-filter: none;
+}
+
+html.dark {
+  --background: #1a1a1a;
+  --foreground: #f5f5f5;
+  --card: #242424;
+  --card-foreground: #f5f5f5;
+  --primary: #7cf3a0;
+  --primary-foreground: #111111;
+  --primary-glow: #b6ffd0;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #f5f5f5;
+  --muted: #2e2e2e;
+  --muted-foreground: #b3b3b3;
+  --accent: #7cf3a0;
+  --accent-foreground: #111111;
+  --destructive: oklch(60% 0.19 27);
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: #7cf3a0;
+  --gradient-primary: linear-gradient(135deg, #7cf3a0, #b6ffd0);
+  --shadow-card: 0 18px 40px -28px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 10px 30px -14px rgb(124 243 160 / 0.35);
+  --hero-circle: #252525;
+  --hero-backdrop: rgb(255 255 255 / 0.08);
+  --float-opacity: 0.38;
+  --skill-icon-filter: brightness(0) invert(1);
+}
