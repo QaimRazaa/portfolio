@@ -43,9 +43,11 @@ export function Projects() {
                         src={image}
                         alt={`${project.title} preview`}
                         className={
-                          project.image === "moonlight" || project.image === "grit"
-                            ? "h-full w-full scale-110 object-cover object-center"
-                            : "h-full w-full object-cover object-center"
+                          project.image === "moonlight"
+                            ? "h-full w-full scale-[1.10] object-cover object-center"
+                            : project.image === "grit"
+                              ? "h-full w-full scale-110 object-cover object-center"
+                              : "h-full w-full object-cover object-center"
                         }
                       />
                     ) : null}

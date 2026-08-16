@@ -98,7 +98,7 @@ Do **not** put Gmail App Passwords in the frontend.
 Navbar: About, Projects, Experience, Skills, Contact + theme toggle + Hire me.
 
 1. **Hero** — charcoal/mint, badges, name, typewriter phrases, stats, Hire me / Download CV / View work, socials, circular portrait (`src/assets/qaim-portrait.png`), mint dots on circle, `developer.dart` snippet pulled up over photo (`-mt-24` / `sm:-mt-28`), floating Dart/Flutter words, **marquee** of skills with Devicon where they exist (no mint ✦ separators).
-2. **About** — four cards + education (Virtual University, BS CS).
+2. **About** — **not** a 2×2 icon-card grid (that looked generic; restyled and pushed). Matches Contact/Hero: left-aligned **01 / about**, big headline “Cross-platform apps that” + outlined **hold up.**, bio from `profile.about`, four points as a **mint timeline** (not Lucide icon boxes). Right: `about.dart` glass code panel (same window chrome as Hero `developer.dart`) + `education.dart` (BS CS, Virtual University of Pakistan, Jan 2023 — Expected 2027). File: `src/components/About.tsx`. Copy still in `aboutCards` / `education` in `site.ts`.
 3. **Projects** — 2 col tablet / 3 col wide, 7 cards (see below).
 4. **Experience** — alternating timeline (desktop), left timeline (mobile), mint briefcase dots, scroll fade/slide.
 5. **Skills** — “Skills in orbit” (idea only, not a copy of another site): three rings of Devicon logos, proof list, text-only chips under (no mixed logos on chips).
@@ -162,7 +162,8 @@ Orbit layout: `src/components/skills/SkillOrbit.tsx` — icons must sit **on** t
 - Portrait: larger in a slightly smaller circle; mint dots **on** the circle (right dot was too far out).
 - Equal space above/below the hero marquee.
 - Scroll-in cards (CSS `.reveal` + IntersectionObserver in `FadeIn`, not Framer `whileInView` — that fired too early because of overflow).
-- Owner previews at localhost:8080; after image changes, **Cmd+Shift+R**.
+- Owner previews at localhost:8080 **before push** (`npm run dev` → http://localhost:8080). Optional closer-to-live check: `npm run build` then `npm run preview`. After image/CSS changes, **Cmd+Shift+R**.
+- About: keep timeline + dart panels. Do **not** restore equal 2×2 icon cards unless asked.
 
 ---
 
@@ -179,6 +180,8 @@ Orbit layout: `src/components/skills/SkillOrbit.tsx` — icons must sit **on** t
 ## Folder map
 
 ```
+CONTEXT.md                  this file — read first in a new chat
+README.md                   short pointer to CONTEXT.md
 src/App.tsx                 ThemeProvider, rope, sections
 src/main.tsx                imports styles/globals.css
 src/data/site.ts            all copy, jobs, projects, skills
@@ -232,13 +235,16 @@ On Vercel: if `VITE_FORMSPREE_URL` exists and is **empty**, delete it (or the `|
 16. Form on live failed: empty `VITE_FORMSPREE_URL` at build; fixed `||` fallback; pushed.
 17. Formspree Settings “Upgrade” is paid extras — ignore; test with real words not spam.
 18. Rope hidden on mobile (`hidden md:block`) — shown again, thinner, content `pl-7` on small screens; pushed.
+19. Wrote **`CONTEXT.md`** (full project + chat memory) and pointed **README.md** at it; committed and pushed to personal `origin`.
+20. About restyle: user said the four cards looked generic. Replaced with Contact-style headline, timeline of `aboutCards`, `about.dart` + `education.dart` panels. Preview locally first, then **push** (`0d3ee25` Restyle About…). Live after Vercel: https://qaimrazadev.vercel.app `#about`.
+21. User asked how to check the site before GitHub: local `npm run dev` on port 8080, then push.
 
 ---
 
 ## Agent rules for the next chat
 
 - Do not claim the site is fully QA’d on every device; build/tsc have passed; email worked locally then needed a live Formspree URL fix.
-- Do not reintroduce DropLetters, mint ✦ marquee stars, or mixed skill-chip logos unless the user asks.
+- Do not reintroduce DropLetters, mint ✦ marquee stars, mixed skill-chip logos, or the old About 2×2 Lucide icon cards unless the user asks.
 - Do not copy other people’s portfolios (emails, Nepal, Instagram, Spider-Man).
 - Push only to `origin` → `git@github-personal:QaimRazaa/portfolio.git`.
 - Only commit when the user wants a change live (or they ask to commit).
