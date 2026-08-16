@@ -6,7 +6,7 @@ import { profile } from "@/data/site";
 import { FadeIn } from "./SectionHeading";
 
 const FORMSPREE_URL =
-  import.meta.env.VITE_FORMSPREE_URL ?? "https://formspree.io/f/meajlyag";
+  import.meta.env.VITE_FORMSPREE_URL?.trim() || "https://formspree.io/f/meajlyag";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100, "Name is too long"),
