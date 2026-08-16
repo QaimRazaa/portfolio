@@ -99,7 +99,7 @@ Navbar: About, Projects, Experience, Skills, Contact + theme toggle + Hire me.
 
 1. **Hero** — charcoal/mint, badges, name, typewriter phrases, stats, Hire me / Download CV / View work, socials, circular portrait (`src/assets/qaim-portrait.png`), mint dots on circle, `developer.dart` snippet pulled up over photo (`-mt-24` / `sm:-mt-28`), floating Dart/Flutter words, **marquee** of skills with Devicon where they exist (no mint ✦ separators).
 2. **About** — **not** a 2×2 icon-card grid (that looked generic; restyled and pushed). Matches Contact/Hero: left-aligned **01 / about**, big headline “Cross-platform apps that” + outlined **hold up.**, bio from `profile.about`, four points as a **mint timeline** (not Lucide icon boxes). Right: `about.dart` glass code panel (same window chrome as Hero `developer.dart`) + `education.dart` (BS CS, Virtual University of Pakistan, Jan 2023 — Expected 2027). File: `src/components/About.tsx`. Copy still in `aboutCards` / `education` in `site.ts`.
-3. **Projects** — 2 col tablet / 3 col wide, 7 cards (see below).
+3. **Projects** — 2 col tablet / 3 col wide, 7 cards (see below). Moonlight card uses the **multi-screen dark/purple collage** in `src/assets/moonlight.png` (replaced the old single mockup). Image fills the 16/9 box with `object-cover` and a slight zoom `scale-[1.10]` in `Projects.tsx` so the light-grey collage padding is cropped. Do **not** use `object-contain` (leaves empty bands). GRIT still `scale-110`. User tuned zoom locally before push (`5d8efec`).
 4. **Experience** — alternating timeline (desktop), left timeline (mobile), mint briefcase dots, scroll fade/slide.
 5. **Skills** — “Skills in orbit” (idea only, not a copy of another site): three rings of Devicon logos, proof list, text-only chips under (no mixed logos on chips).
 6. **Contact** — big headline “Let’s ship something worth” + outlined **shipping.**, Think/Build/Ship, Formspree form.
@@ -125,7 +125,7 @@ All in `src/data/site.ts` + mockups in `src/assets/`. **News App removed.** No E
 | Home Water System | water | home-water.png | smart_home (may be wrong) |
 | Crypto Tracker | crypto | crypto-tracker.png | crypto_trading_app |
 
-Moonlight + GRIT mockups use `scale-110`. Some GitHub links may be generic profile URLs — verify before claiming they are exact repos.
+Moonlight collage has grey studio background around the phones — crop with `object-cover` + `scale-[1.10]`, not contain. GRIT uses `scale-110`. Some GitHub links may be generic profile URLs — verify before claiming they are exact repos.
 
 ---
 
@@ -164,6 +164,7 @@ Orbit layout: `src/components/skills/SkillOrbit.tsx` — icons must sit **on** t
 - Scroll-in cards (CSS `.reveal` + IntersectionObserver in `FadeIn`, not Framer `whileInView` — that fired too early because of overflow).
 - Owner previews at localhost:8080 **before push** (`npm run dev` → http://localhost:8080). Optional closer-to-live check: `npm run build` then `npm run preview`. After image/CSS changes, **Cmd+Shift+R**.
 - About: keep timeline + dart panels. Do **not** restore equal 2×2 icon cards unless asked.
+- Moonlight project image: keep the multi-phone collage filling the card (`object-cover`, `scale-[1.10]`). Don’t switch back to contain or the old single-phone PNG unless asked.
 
 ---
 
@@ -238,6 +239,9 @@ On Vercel: if `VITE_FORMSPREE_URL` exists and is **empty**, delete it (or the `|
 19. Wrote **`CONTEXT.md`** (full project + chat memory) and pointed **README.md** at it; committed and pushed to personal `origin`.
 20. About restyle: user said the four cards looked generic. Replaced with Contact-style headline, timeline of `aboutCards`, `about.dart` + `education.dart` panels. Preview locally first, then **push** (`0d3ee25` Restyle About…). Live after Vercel: https://qaimrazadev.vercel.app `#about`.
 21. User asked how to check the site before GitHub: local `npm run dev` on port 8080, then push.
+22. Cursor popup **“Background terminal is still running”** = Vite preview is still on. **Cancel** keeps http://localhost:8080; **Change Anyway** kills it. `npx vite --port 8080` / `npm run dev` is the local site, not a crash.
+23. Moonlight: user supplied new collage mockup. Replaced `src/assets/moonlight.png`. First used `object-contain` (gaps); user said **fill the box** → `object-cover`. Edges looked bad (grey padding) → zoomed too far (`scale-[1.28]`) → zoomed out stepwise; landed on **`scale-[1.10]`** in `Projects.tsx`. Preview locally first, then push `5d8efec`.
+24. Agent-started Vite on 8080 was later **aborted**; local preview stops until `npm run dev` again. Live site is unaffected.
 
 ---
 

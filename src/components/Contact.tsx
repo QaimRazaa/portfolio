@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { profile } from "@/data/site";
-import { FadeIn } from "./SectionHeading";
+import { FadeIn, SplitLine } from "./SectionHeading";
 
 const FORMSPREE_URL =
   import.meta.env.VITE_FORMSPREE_URL?.trim() || "https://formspree.io/f/meajlyag";
@@ -82,7 +82,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden py-14 sm:py-16">
+    <section id="contact" className="relative overflow-hidden py-8 sm:py-10">
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-50" />
       <div className="relative mx-auto max-w-6xl px-3">
         <FadeIn className="flex flex-col gap-2 font-mono-ui text-[10px] uppercase tracking-[0.22em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:text-[11px]">
@@ -99,8 +99,10 @@ export function Contact() {
               The next app starts with a conversation
             </p>
             <h2 className="mt-4 font-display text-4xl font-bold leading-[0.92] tracking-tight sm:text-6xl">
-              Let's ship something worth
-              <span className="mt-1 block text-stroke">shipping.</span>
+              <SplitLine>Let's ship something worth</SplitLine>
+              <SplitLine className="mt-1 text-stroke" delay={0.22}>
+                shipping.
+              </SplitLine>
             </h2>
             <div className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-3 sm:gap-0">
               {pillars.map((item, i) => (

@@ -21,7 +21,7 @@ const projectImages = {
 
 export function Projects() {
   return (
-    <section id="projects" className="relative py-12 sm:py-16">
+    <section id="projects" className="relative py-8 sm:py-10">
       <div className="mx-auto max-w-7xl px-2 sm:px-3">
         <FadeIn className="text-center">
           <h2 className="font-display text-4xl font-bold tracking-tight text-gradient sm:text-5xl">Projects</h2>
@@ -33,7 +33,7 @@ export function Projects() {
 
             return (
               <FadeIn key={project.title} delay={(i % 3) * 0.06}>
-                <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-transform duration-500 hover:-translate-y-1">
+                <article className="project-card flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
                   <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
                     <span className="absolute left-2 top-2 z-10 rounded-full bg-accent/20 px-2 py-0.5 text-[10px] font-medium text-accent backdrop-blur-sm">
                       {project.tag}
@@ -42,13 +42,11 @@ export function Projects() {
                       <img
                         src={image}
                         alt={`${project.title} preview`}
-                        className={
-                          project.image === "moonlight"
-                            ? "h-full w-full scale-[1.10] object-cover object-center"
-                            : project.image === "grit"
-                              ? "h-full w-full scale-110 object-cover object-center"
-                              : "h-full w-full object-cover object-center"
-                        }
+                        className={`h-full w-full object-cover object-center ${
+                          project.image === "moonlight" || project.image === "grit"
+                            ? "project-shot project-shot-crop"
+                            : "project-shot"
+                        }`}
                       />
                     ) : null}
                   </div>

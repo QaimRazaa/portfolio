@@ -1,19 +1,79 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { useRef, type MouseEvent } from "react";
 import portrait from "@/assets/qaim-portrait.png";
 import { marqueeItems, profile, rotatingPhrases, stats } from "@/data/site";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTypewriter } from "@/hooks/use-typewriter";
 import { SkillMark } from "./skills/SkillMark";
 import { FloatingWords } from "./FloatingWords";
 
-export function Hero() {
-  const typed = useTypewriter(rotatingPhrases);
+function shouldSkipTilt() {
+  if (typeof window === "undefined") return true;
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.matchMedia("(pointer: coarse)").matches
+  );
+}
+
+function PortraitFrame() {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const spring = { stiffness: 160, damping: 18, mass: 0.4 };
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [7, -7]), spring);
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), spring);
+
+  const onMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (shouldSkipTilt()) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    x.set((event.clientX - rect.left) / rect.width - 0.5);
+    y.set((event.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const onLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
-    <section id="top" className="relative overflow-hidden pb-0 pt-28 sm:pt-32">
+    <div className="relative mx-auto aspect-square w-full max-w-[420px] [perspective:900px]">
+      <motion.div
+        className="absolute inset-0 will-change-transform"
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+      >
+        <p className="hero-backdrop-text">Flutter Developer</p>
+        <div className="hero-circle" />
+        <span className="hero-dot hero-dot-left" />
+        <span className="hero-dot hero-dot-right" />
+        <img
+          src={portrait}
+          alt="Syed Qaim Raza, Flutter developer, in a dark three-piece suit"
+          className="absolute inset-0 z-[2] m-auto h-[88%] w-[88%] select-none object-contain object-center drop-shadow-2xl"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+export function Hero() {
+  const typed = useTypewriter(rotatingPhrases);
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 72]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.65], [1, reduced ? 1 : 0.2]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -56]);
+
+  return (
+    <section ref={sectionRef} id="top" className="relative overflow-hidden pb-0 pt-28 sm:pt-32">
       <FloatingWords />
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-3 lg:grid-cols-[1.05fr_0.95fr]">
-        <div>
+        <motion.div style={{ y: copyY, opacity: copyOpacity }}>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -33,8 +93,9 @@ export function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mt-5 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
+            whileHover={{ scale: 1.07 }}
+            transition={{ delay: 0.1, scale: { delay: 0, duration: 0.14, ease: "easeOut" } }}
+            className="mt-5 origin-center text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
           >
             Syed Qaim
             <br />
@@ -119,23 +180,10 @@ export function Hero() {
               </a>
             ))}
           </motion.div>
-        </div>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative mx-auto w-full max-w-md"
-        >
-          <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-            <p className="hero-backdrop-text">Flutter Developer</p>
-            <div className="hero-circle" />
-            <span className="hero-dot hero-dot-left" />
-            <span className="hero-dot hero-dot-right" />
-            <img
-              src={portrait}
-              alt="Syed Qaim Raza, Flutter developer, in a dark three-piece suit"
-              className="absolute inset-0 z-[2] m-auto h-[88%] w-[88%] select-none object-contain object-center drop-shadow-2xl"
-            />
-          </div>
+        </motion.div>
+        <motion.div style={{ y: portraitY }} className="relative mx-auto w-full max-w-md">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
+          <PortraitFrame />
           <div className="glass-panel relative z-[3] -mt-24 rounded-2xl p-4 font-mono text-[11px] leading-relaxed sm:-mt-28 sm:text-xs">
             <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
               <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
@@ -155,6 +203,7 @@ export function Hero() {
               </div>
             ))}
           </div>
+          </motion.div>
         </motion.div>
       </div>
       <div className="relative mt-12 overflow-hidden border-y border-border py-3">

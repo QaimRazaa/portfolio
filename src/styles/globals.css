@@ -235,6 +235,37 @@ h4 {
   transform: translate3d(0, 0, 0);
 }
 
+.split-line {
+  display: block;
+}
+
+.split-line-inline {
+  display: inline;
+}
+
+.split-line.text-stroke .split-word > span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  paint-order: stroke fill;
+}
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  margin-right: 0.28em;
+  vertical-align: bottom;
+}
+
+.split-word > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.split-line.is-in .split-word > span {
+  transform: translate3d(0, 0, 0);
+}
+
 .project-stage {
   background:
     radial-gradient(120% 80% at 50% 0%, #f3f4f6 0%, #d4d6db 58%, #9aa19c 100%);
@@ -327,6 +358,50 @@ h4 {
   box-shadow: 0 8px 18px -12px color-mix(in oklab, var(--accent) 55%, transparent);
 }
 
+.project-card {
+  transition:
+    transform 0.5s var(--transition-smooth),
+    border-color 0.4s ease,
+    box-shadow 0.45s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
+  box-shadow: 0 18px 36px -20px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+.project-shot {
+  transition: transform 0.55s var(--transition-smooth);
+}
+
+.project-card:hover .project-shot {
+  transform: scale(1.06);
+}
+
+.project-shot-crop {
+  transform: scale(1.1);
+}
+
+.project-card:hover .project-shot-crop {
+  transform: scale(1.16);
+}
+
+@media (hover: hover) {
+  main h1,
+  main h2,
+  main h3 {
+    transition: transform 0.14s ease-out;
+    transform-origin: center;
+  }
+
+  main h1:hover,
+  main h2:hover,
+  main h3:hover {
+    transform: scale(1.07);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orb,
   .aurora,
@@ -340,5 +415,28 @@ h4 {
     opacity: 1;
     transform: none;
     animation: none;
+  }
+
+  .split-word > span {
+    transform: none;
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card:hover .project-shot {
+    transform: none;
+  }
+
+  .project-card:hover .project-shot-crop {
+    transform: scale(1.1);
+  }
+
+  main h1:hover,
+  main h2:hover,
+  main h3:hover {
+    transform: none;
   }
 }

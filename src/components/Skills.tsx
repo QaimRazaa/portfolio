@@ -1,5 +1,5 @@
 import { skillGroups } from "@/data/site";
-import { FadeIn } from "./SectionHeading";
+import { FadeIn, SplitLine } from "./SectionHeading";
 import { SkillOrbit } from "./skills/SkillOrbit";
 
 const proofs = [
@@ -11,7 +11,7 @@ const proofs = [
 
 export function Skills() {
   return (
-    <section id="skills" className="relative py-12 sm:py-16">
+    <section id="skills" className="relative py-8 sm:py-10">
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-40" />
       <div className="relative mx-auto max-w-6xl px-3">
         <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.2fr_0.85fr]">
@@ -22,7 +22,12 @@ export function Skills() {
               </span>
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-              Skills in <span className="text-gradient">orbit</span>
+              <SplitLine className="split-line-inline">Skills in</SplitLine>{" "}
+              <span className="text-gradient">
+                <SplitLine className="split-line-inline" delay={0.12}>
+                  orbit
+                </SplitLine>
+              </span>
             </h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Languages, frameworks and tools don't sit in separate boxes here. They revolve around

@@ -3,15 +3,53 @@ import { motion } from "framer-motion";
 import { navLinks } from "@/data/site";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
+function linkClass(href: string, active: string, compact = false) {
+  const isActive = active === href;
+  const base = compact
+    ? "block rounded-xl px-4 py-3 text-sm transition-colors"
+    : "rounded-full px-4 py-2 text-sm transition-colors";
+
+  return isActive
+    ? `${base} bg-accent/15 text-accent`
+    : `${base} text-muted-foreground hover:bg-secondary hover:text-foreground`;
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const ids = navLinks.map((link) => link.href.slice(1));
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+
+      const lastHref = navLinks[navLinks.length - 1]?.href ?? "";
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 120;
+      if (nearBottom && lastHref) {
+        setActive(lastHref);
+        return;
+      }
+
+      const marker = Math.max(180, window.innerHeight * 0.32);
+      let current = "";
+      for (const id of ids) {
+        const section = document.getElementById(id);
+        if (!section) continue;
+        if (section.getBoundingClientRect().top <= marker) current = `#${id}`;
+      }
+      setActive(current);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -34,7 +72,8 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                aria-current={active === link.href ? "page" : undefined}
+                className={linkClass(link.href, active)}
               >
                 {link.label}
               </a>
@@ -71,7 +110,8 @@ export function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                aria-current={active === link.href ? "page" : undefined}
+                className={linkClass(link.href, active, true)}
               >
                 {link.label}
               </a>

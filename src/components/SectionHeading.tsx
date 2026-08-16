@@ -43,6 +43,47 @@ export function FadeIn({
   );
 }
 
+export function SplitLine({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: string;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { root: null, threshold: 0.2, rootMargin: "0px 0px -6% 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span ref={ref} className={`split-line ${visible ? "is-in" : ""} ${className ?? ""}`}>
+      {children.split(" ").map((word, i) => (
+        <span key={`${word}-${i}`} className="split-word">
+          <span style={{ transitionDelay: `${delay + i * 0.05}s` }}>{word}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -58,7 +99,9 @@ export function SectionHeading({
         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
         {eyebrow}
       </span>
-      <h2 className="mt-3 text-3xl font-bold sm:text-5xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-bold sm:text-5xl">
+        <SplitLine>{title}</SplitLine>
+      </h2>
       {subtitle ? <p className="mt-2 text-base text-muted-foreground">{subtitle}</p> : null}
     </FadeIn>
   );

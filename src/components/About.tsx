@@ -1,5 +1,5 @@
 import { aboutCards, education, profile } from "@/data/site";
-import { FadeIn } from "./SectionHeading";
+import { FadeIn, SplitLine } from "./SectionHeading";
 
 const dartLines = [
   ["01", "class AboutMe {"],
@@ -13,7 +13,7 @@ const dartLines = [
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden pb-12 pt-12 sm:pb-16">
+    <section id="about" className="relative overflow-hidden py-8 sm:py-10">
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-40" />
       <div className="relative mx-auto max-w-6xl px-3">
         <FadeIn className="flex flex-col gap-2 font-mono-ui text-[10px] uppercase tracking-[0.22em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:text-[11px]">
@@ -27,8 +27,10 @@ export function About() {
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <FadeIn>
             <h2 className="font-display text-4xl font-bold leading-[0.92] tracking-tight sm:text-6xl">
-              Cross-platform apps that
-              <span className="mt-1 block text-stroke">hold up.</span>
+              <SplitLine>Cross-platform apps that</SplitLine>
+              <SplitLine className="mt-1 text-stroke" delay={0.18}>
+                hold up.
+              </SplitLine>
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               {profile.about}
@@ -50,25 +52,7 @@ export function About() {
           </FadeIn>
 
           <FadeIn delay={0.08} className="lg:sticky lg:top-24">
-            <div className="glass-panel rounded-2xl p-4 font-mono text-[11px] leading-relaxed sm:p-5 sm:text-xs">
-              <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/50" />
-                <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
-                <span className="ml-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  about.dart
-                </span>
-              </div>
-              {dartLines.map(([n, line]) => (
-                <div key={n} className="flex gap-3 text-muted-foreground">
-                  <span className="w-5 select-none text-right text-muted-foreground/40">{n}</span>
-                  <span className="whitespace-pre text-foreground/85">
-                    {highlightDart(line)}
-                  </span>
-                </div>
-              ))}
-            </div>
-
+            <DartPanel file="about.dart" lines={dartLines} />
             <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-secondary/30">
               <div className="flex items-center justify-between border-b border-border px-4 py-2">
                 <p className="font-mono-ui text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -90,6 +74,25 @@ export function About() {
         </div>
       </div>
     </section>
+  );
+}
+
+function DartPanel({ file, lines }: { file: string; lines: string[][] }) {
+  return (
+    <div className="glass-panel rounded-2xl p-4 font-mono text-[11px] leading-relaxed sm:p-5 sm:text-xs">
+      <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/50" />
+        <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
+        <span className="ml-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{file}</span>
+      </div>
+      {lines.map(([n, line]) => (
+        <div key={n} className="flex gap-3 text-muted-foreground">
+          <span className="w-5 select-none text-right text-muted-foreground/40">{n}</span>
+          <span className="whitespace-pre text-foreground/85">{highlightDart(line)}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 

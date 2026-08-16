@@ -1,6 +1,36 @@
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Briefcase } from "lucide-react";
+import { useRef, type ReactNode } from "react";
 import { experience } from "@/data/site";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { FadeIn, SectionHeading } from "./SectionHeading";
+
+function TimelineFill({
+  className,
+  children,
+}: {
+  className: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.75", "end 0.4"],
+  });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 22, mass: 0.4 });
+
+  return (
+    <div ref={ref} className="relative">
+      <div className={`absolute w-px bg-accent/20 ${className}`} />
+      <motion.div
+        className={`absolute w-px origin-top bg-accent ${className}`}
+        style={{ scaleY: reduced ? 1 : scaleY }}
+      />
+      {children}
+    </div>
+  );
+}
 
 function JobMeta({
   job,
@@ -44,7 +74,7 @@ function TimelineDot() {
 
 export function Experience() {
   return (
-    <section id="experience" className="relative overflow-hidden py-12 sm:py-16">
+    <section id="experience" className="relative overflow-hidden py-8 sm:py-10">
       <p className="pointer-events-none absolute inset-0 select-none overflow-hidden font-mono text-[11px] leading-6 text-foreground/[0.035]">
         {Array.from({ length: 18 }, (_, i) => (
           <span key={i} className="block px-8">
@@ -59,25 +89,26 @@ export function Experience() {
           subtitle="Five roles across product teams, agencies and teaching — all of them Flutter, all of them in production."
         />
 
-        <div className="relative mt-10 md:hidden">
-          <div className="absolute bottom-4 left-[15px] top-2 w-px bg-accent/40" />
-          <div className="space-y-10">
-            {experience.map((job) => (
-              <FadeIn key={`${job.company}-${job.period}`} className="relative pl-12">
-                <span className="absolute left-0 top-1">
-                  <TimelineDot />
-                </span>
-                <JobMeta job={job} />
-                <div className="mt-4">
-                  <JobCard job={job} />
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+        <div className="mt-10 md:hidden">
+          <TimelineFill className="bottom-4 left-[15px] top-2">
+            <div className="space-y-10">
+              {experience.map((job) => (
+                <FadeIn key={`${job.company}-${job.period}`} className="relative pl-12">
+                  <span className="absolute left-0 top-1">
+                    <TimelineDot />
+                  </span>
+                  <JobMeta job={job} />
+                  <div className="mt-4">
+                    <JobCard job={job} />
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </TimelineFill>
         </div>
 
-        <div className="relative mt-12 hidden md:block">
-          <div className="absolute bottom-8 left-1/2 top-4 w-px -translate-x-1/2 bg-accent/45" />
+        <div className="mt-12 hidden md:block">
+          <TimelineFill className="bottom-8 left-1/2 top-4 -translate-x-1/2">
           <div className="space-y-6">
             {experience.map((job, i) => {
               const metaOnLeft = i % 2 === 0;
@@ -102,6 +133,7 @@ export function Experience() {
               );
             })}
           </div>
+          </TimelineFill>
         </div>
       </div>
     </section>
