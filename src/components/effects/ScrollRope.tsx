@@ -38,25 +38,29 @@ export function ScrollRope() {
       const progress = maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0;
       const ropeHeight = 96 + progress * (height - 120);
       const color = accent();
-      const center = width * 0.58;
-      const strandCount = 6;
+      const isNarrow = width < 44;
+      const center = width * 0.52;
+      const strandCount = isNarrow ? 3 : 6;
+      const waveA = isNarrow ? 2.2 : 6.5;
+      const waveB = isNarrow ? 1.2 : 3.5;
+      const spreadStep = isNarrow ? 1.1 : 1.8;
 
       for (let s = 0; s < strandCount; s++) {
-        const spread = (s - (strandCount - 1) / 2) * 1.8;
+        const spread = (s - (strandCount - 1) / 2) * spreadStep;
         ctx.beginPath();
         ctx.strokeStyle = color;
-        ctx.globalAlpha = 0.18 + s * 0.07;
-        ctx.lineWidth = s === 2 || s === 3 ? 1.5 : 0.65;
+        ctx.globalAlpha = 0.22 + s * 0.1;
+        ctx.lineWidth = s === 1 ? 1.4 : 0.6;
         ctx.lineCap = "round";
         ctx.shadowColor = color;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = isNarrow ? 6 : 10;
 
         for (let y = 8; y <= ropeHeight; y += 3) {
           const p = y / height;
           const wave =
-            Math.sin(p * 14 + time * 0.9 + s * 0.55) * 6.5 +
-            Math.sin(p * 4.2 + time * 0.35 + s) * 3.5;
-          const x = center + spread + wave;
+            Math.sin(p * 14 + time * 0.9 + s * 0.55) * waveA +
+            Math.sin(p * 4.2 + time * 0.35 + s) * waveB;
+          const x = Math.min(width - 2, Math.max(2, center + spread + wave));
           if (y <= 11) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -67,29 +71,36 @@ export function ScrollRope() {
       ctx.globalAlpha = 0.35;
       ctx.strokeStyle = color;
       ctx.lineWidth = 0.55;
-      for (let y = 70; y < ropeHeight - 40; y += 92) {
-        const p = y / height;
-        const base =
-          center +
-          Math.sin(p * 14 + time * 0.9) * 6.5 +
-          Math.sin(p * 4.2 + time * 0.35) * 3.5;
-        const side = y % 184 === 70 ? 1 : -1;
-        ctx.beginPath();
-        ctx.moveTo(base, y);
-        ctx.quadraticCurveTo(
-          base + side * 18,
-          y + 10 + Math.sin(time + y) * 4,
-          base + side * 8,
-          y + 26,
-        );
-        ctx.stroke();
+      if (!isNarrow) {
+        for (let y = 70; y < ropeHeight - 40; y += 92) {
+          const p = y / height;
+          const base =
+            center +
+            Math.sin(p * 14 + time * 0.9) * waveA +
+            Math.sin(p * 4.2 + time * 0.35) * waveB;
+          const side = y % 184 === 70 ? 1 : -1;
+          ctx.beginPath();
+          ctx.moveTo(base, y);
+          ctx.quadraticCurveTo(
+            base + side * 18,
+            y + 10 + Math.sin(time + y) * 4,
+            base + side * 8,
+            y + 26,
+          );
+          ctx.stroke();
+        }
       }
 
       const tipY = ropeHeight;
-      const tipX =
-        center +
-        Math.sin((tipY / height) * 14 + time * 0.9) * 6.5 +
-        Math.sin((tipY / height) * 4.2 + time * 0.35) * 3.5;
+      const tipX = Math.min(
+        width - 3,
+        Math.max(
+          3,
+          center +
+            Math.sin((tipY / height) * 14 + time * 0.9) * waveA +
+            Math.sin((tipY / height) * 4.2 + time * 0.35) * waveB,
+        ),
+      );
       ctx.globalAlpha = 0.95;
       ctx.fillStyle = color;
       ctx.shadowColor = color;
@@ -119,7 +130,7 @@ export function ScrollRope() {
     <canvas
       ref={canvasRef}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[5] hidden h-screen w-12 md:block lg:w-16"
+      className="pointer-events-none fixed left-0 top-0 z-[5] h-screen w-8 sm:w-12 lg:w-16"
     />
   );
 }

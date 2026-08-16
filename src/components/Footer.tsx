@@ -9,7 +9,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border py-6">
+    <footer className="border-t border-border py-6 pl-7 sm:pl-0">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono-ui text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
           {profile.name} / {profile.role}

@@ -20,7 +20,7 @@ function AppShell() {
       <AmbientBackground />
       <ScrollRope />
       <Navbar />
-      <main>
+      <main className="pl-7 sm:pl-0">
         <Hero />
         <About />
         <Projects />
