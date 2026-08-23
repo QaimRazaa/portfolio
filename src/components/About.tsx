@@ -5,10 +5,7 @@ const dartLines = [
   ["01", "class AboutMe {"],
   ["02", "  final role = 'Flutter Developer';"],
   ["03", "  final years = '1.5+';"],
-  ["04", "  final owns = 'end-to-end';"],
-  ["05", "  final cares = 'edge cases';"],
-  ["06", "  final extras = ['AI', 'IAP', 'teaching'];"],
-  ["07", "}"],
+  ["04", "}"],
 ];
 
 export function About() {

@@ -60,14 +60,19 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50 px-4 pt-4"
     >
       <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500 ${
-          scrolled ? "glass-panel" : "border border-transparent"
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 py-2.5 transition-all duration-300 ${
+          scrolled
+            ? "border border-border/90 bg-card/85 shadow-lg shadow-black/25 backdrop-blur-xl"
+            : "border border-border/60 bg-card/50 shadow-md shadow-black/10 backdrop-blur-md"
         }`}
       >
-        <a href="#top" className="font-display text-base font-bold tracking-tight sm:text-lg">
-          Syed Qaim Raza<span className="text-accent">.</span>
+        <a
+          href="#top"
+          className="group flex items-center font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent sm:text-lg"
+        >
+          Syed Qaim Raza<span className="text-accent transition-transform duration-300 group-hover:scale-125">.</span>
         </a>
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 rounded-full border border-border/40 bg-secondary/30 p-1 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -80,18 +85,18 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden rounded-full bg-[image:var(--gradient-primary)] px-5 py-2 text-sm font-semibold text-primary-foreground transition-transform duration-300 hover:scale-105 sm:inline-flex"
+            className="hidden rounded-full bg-[image:var(--gradient-primary)] px-5 py-2 text-sm font-semibold text-primary-foreground shadow-[0_0_15px_rgba(124,243,160,0.18)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(124,243,160,0.35)] sm:inline-flex"
           >
             Hire me
           </a>
           <button
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-full border border-border p-2 md:hidden"
+            className="rounded-full border border-border bg-secondary/50 p-2 md:hidden"
             type="button"
           >
             <span className="block h-0.5 w-5 bg-foreground" />

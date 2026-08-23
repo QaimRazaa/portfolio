@@ -1,11 +1,11 @@
-import { Github } from "lucide-react";
-import moonlightMockup from "@/assets/moonlight.png";
-import sehatMockup from "@/assets/sehat-ke-baat.png";
+
+import moonlightMockup from "@/assets/moonlightmockup.png";
+import sehatMockup from "@/assets/sehatkebaatmockup.png";
 import harmonyMockup from "@/assets/harmony-gym.png";
-import gritMockup from "@/assets/grit.png";
+import gritMockup from "@/assets/gritmockup.png";
 import waterMockup from "@/assets/home-water.png";
 import cryptoMockup from "@/assets/crypto-tracker.png";
-import umrahMockup from "@/assets/umrah.png";
+import umrahMockup from "@/assets/umrahhubmockup.png";
 import { projects } from "@/data/site";
 import { FadeIn, ZoomWords } from "./SectionHeading";
 
@@ -75,20 +75,7 @@ export function Projects() {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-auto flex flex-wrap gap-2 pt-2">
-                      {project.links.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 px-2.5 py-1 text-[11px] font-medium text-accent transition-colors hover:bg-accent/10"
-                        >
-                          {link.kind === "github" ? <Github className="h-3 w-3" /> : null}
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
+
                   </div>
                 </article>
               </FadeIn>

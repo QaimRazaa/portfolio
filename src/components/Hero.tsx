@@ -78,16 +78,16 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em]"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+            <span className="inline-flex items-center gap-2 text-accent">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
               Available for hire · Onsite
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-muted-foreground">
               <MapPin className="h-3 w-3" /> {profile.location}
             </span>
           </motion.div>
@@ -95,11 +95,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="mt-5 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
+            className="mt-5 font-display text-4xl font-bold leading-[0.92] tracking-tight sm:text-6xl"
           >
             <MagnifyText>Syed Qaim</MagnifyText>
             <br />
-            <MagnifyText className="text-gradient">Raza</MagnifyText>
+            <MagnifyText className="text-stroke">Raza</MagnifyText>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }}
@@ -206,12 +206,12 @@ export function Hero() {
           </motion.div>
         </motion.div>
       </div>
-      <div className="relative mt-12 overflow-hidden border-y border-border py-3">
-        <div className="flex w-max animate-marquee gap-8 pr-8">
+      <div className="relative mt-12 overflow-hidden border-y border-border/70 bg-card/30 py-3.5 backdrop-blur-xs">
+        <div className="flex w-max animate-marquee gap-9 pr-9">
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <span
               key={`${item}-${i}`}
-              className="inline-flex items-center gap-2 font-display text-sm uppercase tracking-[0.25em] text-muted-foreground"
+              className="inline-flex items-center gap-2.5 font-display text-sm font-semibold tracking-normal text-foreground/80 transition-colors hover:text-foreground"
             >
               <SkillMark name={item} size="md" />
               {item}
