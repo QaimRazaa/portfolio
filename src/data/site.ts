@@ -137,7 +137,10 @@ export const projects = [
       "Micro-interactions throughout the UI",
     ],
     stack: ["Flutter", "AI", "IAP"],
-    links: [{ label: "GitHub", href: "https://github.com/QaimRazaa/moonlight", kind: "github" as const }],
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/moonlight-manifest/id6812325317", kind: "live" as const },
+      { label: "GitHub", href: "https://github.com/QaimRazaa/moonlight", kind: "github" as const },
+    ],
   },
   {
     title: "Sehat Ke Baat",

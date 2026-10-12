@@ -75,7 +75,21 @@ export function Projects() {
                         </span>
                       ))}
                     </div>
-
+                    {project.links.length > 0 ? (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {project.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 px-2.5 py-1 text-[11px] font-medium text-accent transition-colors hover:bg-accent/10"
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 </article>
               </FadeIn>

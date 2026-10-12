@@ -97,13 +97,15 @@ Do **not** put Gmail App Passwords in the frontend.
 
 Navbar: About, Projects, Experience, Skills, Contact + theme toggle + Hire me.
 
-1. **Hero** — charcoal/mint, badges, name, typewriter phrases, stats, Hire me / Download CV / View work, socials, circular portrait (`src/assets/qaim-portrait.png`), mint dots on circle, `developer.dart` snippet pulled up over photo (`-mt-24` / `sm:-mt-28`), floating Dart/Flutter words, **marquee** of skills with Devicon where they exist (no mint ✦ separators).
-2. **About** — **not** a 2×2 icon-card grid (that looked generic; restyled and pushed). Matches Contact/Hero: left-aligned **01 / about**, big headline “Cross-platform apps that” + outlined **hold up.**, bio from `profile.about`, four points as a **mint timeline** (not Lucide icon boxes). Right: `about.dart` glass code panel (same window chrome as Hero `developer.dart`) + `education.dart` (BS CS, Virtual University of Pakistan, Jan 2023 — Expected 2027). File: `src/components/About.tsx`. Copy still in `aboutCards` / `education` in `site.ts`.
-3. **Projects** — 2 col tablet / 3 col wide, 7 cards (see below). Moonlight card uses the **multi-screen dark/purple collage** in `src/assets/moonlight.png` (replaced the old single mockup). Image fills the 16/9 box with `object-cover` and a slight zoom `scale-[1.10]` in `Projects.tsx` so the light-grey collage padding is cropped. Do **not** use `object-contain` (leaves empty bands). GRIT still `scale-110`. User tuned zoom locally before push (`5d8efec`).
+1. **Hero** — charcoal/mint, clean inline location/hire labels (no pill borders), name in `font-display` with outlined mint `text-stroke` on **Raza** (matches About **hold up.**), typewriter phrases, stats, Hire me / Download CV / View work, socials, circular portrait (`src/assets/qaim-portrait.png`), mint dots on circle, `developer.dart` snippet pulled up over photo (`-mt-24` / `sm:-mt-28`), floating Dart/Flutter words, **marquee** strip of skills with Devicon, normal first-letter capital casing (no all-caps), frosted background strip.
+2. **About** — Matches Contact/Hero: left-aligned **01 / about**, big headline “Cross-platform apps that” + outlined **hold up.**, bio from `profile.about`, four points as a **mint timeline**. Right: trimmed `about.dart` glass code panel (4 lines) + `education.dart` (BS CS, Virtual University of Pakistan, Jan 2023 — Expected 2027). File: `src/components/About.tsx`.
+3. **Projects** — 2 col tablet / 3 col wide, 7 cards (see below). Clean cards with tag, title, description, key points, stack tags, and link buttons. Moonlight includes **App Store** (`https://apps.apple.com/us/app/moonlight-manifest/id6812325317`) + GitHub. Mockups: Moonlight (`moonlightmockup.png`), Sehat Ke Baat (`sehatkebaatmockup.png`), GRIT (`gritmockup.png`), Umrah (`umrahhubmockup.png`). Image fills the 16/9 box with `object-cover`.
 4. **Experience** — alternating timeline (desktop), left timeline (mobile), mint briefcase dots, scroll fade/slide.
-5. **Skills** — “Skills in orbit” (idea only, not a copy of another site): three rings of Devicon logos, proof list, text-only chips under (no mixed logos on chips).
+5. **Skills** — “Skills in orbit”: three rings of Devicon logos, proof list, text-only chips under (no mixed logos on chips).
 6. **Contact** — big headline “Let’s ship something worth” + outlined **shipping.**, Think/Build/Ship, Formspree form.
 7. **Footer** — 01 GitHub, 02 LinkedIn, 03 Email.
+
+**Navbar:** Floating frosted glass capsule (`bg-card/50 backdrop-blur-md border border-border/60 shadow-md` at top, elevating to `bg-card/85 backdrop-blur-xl shadow-lg` on scroll) with segmented inner links pill and mint hover glows.
 
 **Scroll rope:** `src/components/effects/ScrollRope.tsx` — mint fiber on the left, grows with scroll. Shown on **mobile too** (`w-8` phone, wider desktop). `main` has `pl-7 sm:pl-0` so text is not under the rope. No Spider-Man figures.
 
@@ -113,19 +115,17 @@ Navbar: About, Projects, Experience, Skills, Contact + theme toggle + Hire me.
 
 ## Projects (current)
 
-All in `src/data/site.ts` + mockups in `src/assets/`. **News App removed.** No ECommerce. Travel booking replaced by Umrah.
+All in `src/data/site.ts` + mockups in `src/assets/`. **News App removed.** No ECommerce. Travel booking replaced by Umrah. Project cards show link buttons again (Moonlight: App Store + GitHub).
 
-| Title | Image key | Asset | GitHub (typical) |
-|--------|-----------|--------|------------------|
-| Moonlight | moonlight | moonlight.png | QaimRazaa/moonlight |
-| Sehat Ke Baat | sehat | sehat-ke-baat.png | sehatalert |
-| Umrah App | umrah | umrah.png | umrahhub |
-| Harmony Gym | harmony | harmony-gym.png | (may be profile) |
-| GRIT | grit | grit.png | grit_app |
-| Home Water System | water | home-water.png | smart_home (may be wrong) |
-| Crypto Tracker | crypto | crypto-tracker.png | crypto_trading_app |
-
-Moonlight collage has grey studio background around the phones — crop with `object-cover` + `scale-[1.10]`, not contain. GRIT uses `scale-110`. Some GitHub links may be generic profile URLs — verify before claiming they are exact repos.
+| Title | Image key | Asset |
+|--------|-----------|--------|
+| Moonlight | moonlight | moonlightmockup.png |
+| Sehat Ke Baat | sehat | sehatkebaatmockup.png |
+| Umrah App | umrah | umrahhubmockup.png |
+| Harmony Gym | harmony | harmony-gym.png |
+| GRIT | grit | gritmockup.png |
+| Home Water System | water | home-water.png |
+| Crypto Tracker | crypto | crypto-tracker.png |
 
 ---
 
@@ -242,6 +242,12 @@ On Vercel: if `VITE_FORMSPREE_URL` exists and is **empty**, delete it (or the `|
 22. Cursor popup **“Background terminal is still running”** = Vite preview is still on. **Cancel** keeps http://localhost:8080; **Change Anyway** kills it. `npx vite --port 8080` / `npm run dev` is the local site, not a crash.
 23. Moonlight: user supplied new collage mockup. Replaced `src/assets/moonlight.png`. First used `object-contain` (gaps); user said **fill the box** → `object-cover`. Edges looked bad (grey padding) → zoomed too far (`scale-[1.28]`) → zoomed out stepwise; landed on **`scale-[1.10]`** in `Projects.tsx`. Preview locally first, then push `5d8efec`.
 24. Agent-started Vite on 8080 was later **aborted**; local preview stops until `npm run dev` again. Live site is unaffected.
+25. Four project mockups updated with new assets (`moonlightmockup.png`, `sehatkebaatmockup.png`, `gritmockup.png`, `umrahhubmockup.png`). Old unused mockup PNGs removed.
+26. Project cards: removed GitHub repository links section from all cards.
+27. Hero name & badges: added `font-display` (Space Grotesk) to name, added mint `text-stroke` outline to "Raza" (matching About "hold up."), and removed pill borders/backgrounds from location and hire badges.
+28. Skills marquee: updated typography to `font-display`, removed all-caps `uppercase tracking-[0.25em]`, used first-letter capitalization, and added subtle frosted background strip.
+29. Navbar: redesigned into a floating frosted glass capsule that stays visible and defined both at top and scrolled, with segmented nav links pill and glow effects on "Hire me".
+30. About & Resume: trimmed `about.dart` (removed `owns`, `cares`, `extras`), and updated `public/Syed-Qaim-Raza-Resume.pdf` with the latest 1-page Flutter Developer CV. Pushed to `origin/main` (`d91f4aa`, `6b335bc`).
 
 ---
 
